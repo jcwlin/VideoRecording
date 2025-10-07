@@ -88,6 +88,12 @@ LANG_ZH_TW = {
     
     # 按鈕
     'exit': '結束',
+    
+    # 調試訊息
+    'debug_language_changed': '語言切換成功',
+    'debug_camera_info_updated': '相機資訊顯示已更新',
+    'debug_camera_display_updated': '相機顯示文字已更新',
+    'debug_no_cameras_to_update': '無相機需要更新',
 }
 
 # 英文語言包
@@ -173,6 +179,12 @@ LANG_EN = {
     
     # 按鈕
     'exit': 'Exit',
+    
+    # 調試訊息
+    'debug_language_changed': 'Language changed successfully',
+    'debug_camera_info_updated': 'Camera info display updated',
+    'debug_camera_display_updated': 'Camera display text updated',
+    'debug_no_cameras_to_update': 'No cameras to update',
 }
 
 # 語言管理器

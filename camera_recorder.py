@@ -751,7 +751,7 @@ class CameraRecorderApp(QMainWindow):
             print(f"Changing language to: {lang_code}")
             lang_manager.set_language(lang_code)
             self.update_ui_text()
-            print("Language changed successfully")
+            print(lang_manager.get_text('debug_language_changed'))
         except Exception as e:
             print(f"Error changing language: {e}")
             import traceback
@@ -797,6 +797,14 @@ class CameraRecorderApp(QMainWindow):
         if not hasattr(self, 'preview_label') or self.preview_label.pixmap() is None:
             self.preview_label.setText(lang_manager.get_text('preview_placeholder'))
         
+        # 更新相機資訊顯示
+        try:
+            if hasattr(self, 'camera_info_label'):
+                self.update_camera_info_display()
+                print(lang_manager.get_text('debug_camera_info_updated'))
+        except Exception as e:
+            print(f"Error updating camera info display: {e}")
+        
         # 不重新檢測相機，避免資源衝突
         # 只更新相機下拉選單的顯示文字
         try:
@@ -811,9 +819,9 @@ class CameraRecorderApp(QMainWindow):
                             camera_info = self.available_cameras[i]
                             display_text = f"Camera {camera_index} ({camera_info['width']}x{camera_info['height']} @ {camera_info['fps']:.1f}fps)"
                             self.camera_combo.setItemText(i, display_text)
-                print("Updated camera display text")
+                print(lang_manager.get_text('debug_camera_display_updated'))
             else:
-                print("No cameras to update")
+                print(lang_manager.get_text('debug_no_cameras_to_update'))
         except Exception as e:
             print(f"Error updating camera display: {e}")
     
